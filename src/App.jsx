@@ -26,6 +26,17 @@ function App() {
     );
   }
 
+  // take one away, and drop the dish when it reaches 0
+  function decrease(id) {
+    setCart((items) =>
+      items
+        .map((item) =>
+          item.id === id ? { ...item, qty: item.qty - 1 } : item
+        )
+        .filter((item) => item.qty > 0)
+    );
+  }
+
   // keep every dish except this one
   function remove(id) {
     setCart((items) => items.filter((item) => item.id !== id));
@@ -51,9 +62,14 @@ function App() {
               <div className="card-content">
                 <h3>{item.name}</h3>
                 <p className="price">
-                  {item.price.toLocaleString()} ៛ × {item.qty}
+                  {(item.price * item.qty).toLocaleString()} ៛
                 </p>
-                <button onClick={() => remove(item.id)}>Remove</button>
+                <div className="qty">
+                  <button onClick={() => decrease(item.id)}>−</button>
+                  <span>{item.qty}</span>
+                  <button onClick={() => order(item)}>+</button>
+                  <button onClick={() => remove(item.id)}>Remove</button>
+                </div>
               </div>
             </div>
           ))}
