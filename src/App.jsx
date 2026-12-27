@@ -46,7 +46,11 @@ function App() {
 
   return (
     <div>
-      <h1>🍜 WU Canteen Menu</h1>
+      <header className="header">
+        <h1>🍜 WU Canteen Menu</h1>
+        <p>Tap a dish to add it to your cart</p>
+      </header>
+      <h2>Our Menu</h2>
       <div className="menu">
         {dishes.map((dish) => (
           <DishCard key={dish.id} {...dish} onOrder={() => order(dish)} />

@@ -52,247 +52,17 @@ h1 {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
-/* Menu grid */
-.menu {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(max(220px, 30%), 1fr));
-  align-content: start;
-  gap: 20px;
-  width: 100%;
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 24px;
-}
-
-/* Dish card */
-.card {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  background: #ffffff;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-}
-
-.card-image {
-  position: relative;
-}
-
-.card-image img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-}
-
-.badge {
-  position: absolute;
-  top: 12px;
-  left: 0;
-  padding: 4px 12px;
-  background: var(--pink);
-  color: #ffffff;
-  font-size: 0.8rem;
-  font-weight: 700;
-  border-radius: 0 999px 999px 0;
-}
-
-.card-content {
-  padding: 12px 16px 16px;
-}
-
-.card-content h3 {
-  margin: 0 0 4px;
-  font-size: 1.05rem;
-}
-
-.price {
-  margin: 0 0 12px;
-  color: var(--muted);
-  font-weight: 600;
-}
-
-/* Buttons */
-button {
-  width: 100%;
-  padding: 10px;
-  background: var(--pink);
-  color: #ffffff;
-  border: 1px solid var(--pink);
-  border-radius: 8px;
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-button:hover {
-  background: var(--pink-dark);
-  border-color: var(--pink-dark);
-}
-
-button:focus-visible {
-  outline: 3px solid var(--text);
-  outline-offset: 2px;
-}
-
-/* Sold out */
-.card--soldout {
-  cursor: not-allowed;
-}
-
-.card--soldout:hover {
-  transform: none;
-  box-shadow: none;
-}
-
-.card--soldout img {
-  filter: grayscale(1);
-  opacity: 0.6;
-}
-
-.card--soldout button {
-  background: var(--border);
-  border-color: var(--border);
-  color: var(--muted);
-  cursor: not-allowed;
-}
-
-/* Cart */
-.cart {
-  margin: 0 24px 24px;
-  padding: 16px;
-  background: #ffffff;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-}
-
-.cart h2 {
-  margin: 0;
-  font-size: 1.2rem;
-}
-
-.cart-card {
-  display: flex;
-  gap: 12px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.cart-card img {
-  flex-shrink: 0;
-  width: 64px;
-  height: 64px;
-  object-fit: cover;
-  border-radius: 8px;
-}
-
-.cart-card .card-content {
-  flex: 1;
-  padding: 0;
-}
-
-.cart-card .price {
-  margin-bottom: 8px;
-}
-
-.cart-card button {
-  width: auto;
-  padding: 4px 12px;
-  background: #ffffff;
-  color: var(--pink);
-  font-size: 0.85rem;
-}
-
-.cart-card button:hover {
-  background: var(--pink-light);
-}
-
-.cart strong {
-  display: block;
-  margin-top: 16px;
-  color: var(--pink);
-  font-size: 1.2rem;
-}
-
-/* Big screens: cart moves to the right side */
-@media (min-width: 900px) {
-  #root > div:has(> .cart) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 320px;
-    align-items: start;
-  }
-
-  #root > div:has(> .cart) h1 {
-    grid-column: 1 / -1;
-  }
-
-  .cart {
-    position: sticky;
-    top: 16px;
-    max-height: calc(100vh - 32px);
-    overflow-y: auto;
-    margin: 24px 24px 24px 0;
-  }
-}
-@import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap");
-
-/* Change the colors here */
-:root {
-  --pink: #d70f64;
-  --pink-dark: #b00c52;
-  --pink-light: #fdf2f7;
-  --text: #333333;
-  --muted: #707070;
-  --border: #e8e8e8;
-  --bg: #f7f7f7;
-  color-scheme: light;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-/* Override the default Vite styles */
-body {
-  display: block;
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: "Nunito Sans", "Noto Sans Khmer", system-ui, sans-serif;
-}
-
-#root {
-  width: 100%;
-  max-width: none;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  text-align: left;
-}
-
-h1,
-h2,
-h3 {
-  color: var(--text);
-}
-
-/* Header */
-h1 {
-  margin: 0;
-  padding: 18px 24px;
+/* Section titles: Our Menu and Your cart */
+h2 {
+  width: 100px;
+  margin: 24px auto 0; /* auto = center */
+  padding: 4px 0;
   text-align: center;
-  background: #ffffff;
-  color: var(--pink);
-  font-size: 1.6rem;
+  background: var(--pink);
+  color: #ffffff;
+  font-size: 18px;
   font-weight: 800;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border-radius: 15px;
 }
 
 /* Menu grid */
@@ -396,8 +166,8 @@ button:focus-visible {
 }
 
 .card--soldout img {
-  filter: none;   
-  opacity: 1;   
+  filter: none;
+  opacity: 1;
 }
 
 .card--soldout button {
@@ -472,7 +242,8 @@ button:focus-visible {
     align-items: start;
   }
 
-  #root > div:has(> .cart) h1 {
+  #root > div:has(> .cart) h1,
+  #root > div:has(> .cart) > h2 {
     grid-column: 1 / -1;
   }
 
@@ -493,5 +264,22 @@ button:focus-visible {
 }
 
 .cart-card .qty button:last-child {
-  margin-left: auto; /* push Remove to the right */
+  margin-left: auto; 
+}
+.header {
+  grid-column: 1 / -1;  /* stays full width when the cart is open */
+  padding: 16px 24px;
+  background: #ffffff;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.header h1 {
+  padding: 0;        /* the header has the space now */
+  box-shadow: none;  /* and the shadow */
+}
+
+.header p {
+  margin: 4px 0 0;
+  color: var(--muted);
 }
